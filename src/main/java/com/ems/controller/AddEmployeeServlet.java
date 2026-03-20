@@ -24,14 +24,18 @@ public class AddEmployeeServlet extends HttpServlet{
 		double salary = Double.parseDouble(req.getParameter("salary"));
 		
 		Employee emp = new Employee(name, email, phone, department, salary);
-		boolean isAdded = service.addEmployee(emp);
+		String result = service.addEmployee(emp);
 		req.setAttribute("employee", emp);
 
 		//Adding SUCCESS & ERROR msg to the req
-		if(isAdded){
+		if(result.equals("SUCCESS")){
 		    req.getSession().setAttribute("success", "Employee Added Successfully!");
-		} else {
-		    req.getSession().setAttribute("error", "Something went wrong!");
+		}else if(result.equals("DUPLICATE_PHONE")){
+		    req.getSession().setAttribute("error", "Phone already exists!");
+		}else if(result.equals("INVALID_SALARY")) {
+			req.getSession().setAttribute("error", "Salary can't be negative!");
+		}else {
+			req.getSession().setAttribute("error", "Something went wrong!");
 		}
 
 		resp.sendRedirect("viewEmployees");	

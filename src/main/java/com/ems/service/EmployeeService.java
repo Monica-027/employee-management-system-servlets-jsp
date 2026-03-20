@@ -10,9 +10,9 @@ public class EmployeeService {
 	
 	EmployeeRepository repository = new EmployeeRepository();
 
-	public boolean addEmployee(Employee emp) {	
-		if(emp.getSalary()<0) {
-			return false;
+	public String addEmployee(Employee emp) {	
+		if(emp.getSalary()< 0) {
+			return "INVALID_SALARY";
 		}
 		return repository.insertEmployee(emp);
 	}

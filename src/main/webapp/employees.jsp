@@ -94,7 +94,7 @@
 	<%
 	if (success != null) {
 	%>
-	<div id="msg" class="alert alert-success text-center  toast-msg">
+	<div id="msg" class="alert alert-success text-center toast-msg">
 		<%=success%>
 	</div>
 	<script>

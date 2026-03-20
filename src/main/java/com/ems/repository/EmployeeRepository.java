@@ -15,7 +15,7 @@ public class EmployeeRepository {
 	
 	
 	//INSERTS NEW EMPLOYEE RECORD INTO DB
-	public boolean insertEmployee(Employee emp) {
+	public String insertEmployee(Employee emp) {
 		String query = "Insert into employee(name,email,phone,department,salary) values(?,?,?,?,?)";
 		try(Connection conn = DBConnection.createConnection();
 			PreparedStatement pstm = conn.prepareStatement(query)) {
@@ -25,13 +25,16 @@ public class EmployeeRepository {
 			pstm.setLong(3, emp.getPhone());
 			pstm.setString(4, emp.getDepartment());
 			pstm.setDouble(5, emp.getSalary());
-			int rows = pstm.executeUpdate(); 
-			return rows>0;
+			pstm.executeUpdate(); 
+			return "SUCCESS";
 			
-		} catch (Exception e) {
+		} catch (SQLException e) {
+			 if(e.getMessage().toLowerCase().contains("unique")) {
+			        return "DUPLICATE_PHONE";
+			    }
 			e.printStackTrace();
 		}
-		return false;
+		return "ERROR";
 	}
 	
 	//RETRIEVES ALL EMPLOYEE RECORDS FROM DB

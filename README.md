@@ -11,6 +11,17 @@ A simple Java-based web application to manage employee records using JSP, Servle
 * Delete Employee
 * Success/Error popup messages
 
+## Screenshots
+
+### Home Page/Employees List page
+  <img src="screenshots/home.png" width="600"/>
+
+### Add Employee
+  <img src="screenshots/add.png" width="600"/>
+
+### Update Employee
+  <img src="screenshots/update.png" width="600"/>
+
 ## Technologies Used
 
 * Java 
